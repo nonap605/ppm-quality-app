@@ -1,4 +1,4 @@
-
+import { API_URL } from "../api";
 import { useEffect, useState } from "react";
 
 function CustomerReturns() {
@@ -26,7 +26,7 @@ function CustomerReturns() {
     async function fetchOptions() {
       try {
         const response = await fetch(
-          "http://localhost:3001/api/returns/options"
+           `${API_URL}/api/returns/options`
         );
 
         if (!response.ok) {

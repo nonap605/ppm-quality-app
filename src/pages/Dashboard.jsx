@@ -1,4 +1,4 @@
-
+import { API_URL } from "../api";
 import { useEffect, useState } from "react";
 
 function Dashboard() {
@@ -12,7 +12,7 @@ function Dashboard() {
 
     try {
       const response = await fetch(
-        "http://localhost:3001/api/dashboard"
+        `${API_URL}/api/dashboard`
       );
 
       if (!response.ok) {
