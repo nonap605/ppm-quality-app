@@ -1,4 +1,4 @@
-
+import { API_URL } from "../api";
 import { useEffect, useState } from "react";
 
 function ReadyForShipping() {
@@ -14,7 +14,7 @@ function ReadyForShipping() {
 
     try {
       const response = await fetch(
-        "http://localhost:3001/api/shipping/ready"
+        	`${API_URL}/api/shipping/ready`
       );
 
       if (!response.ok) {
