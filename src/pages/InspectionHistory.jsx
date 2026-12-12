@@ -1,4 +1,4 @@
-
+import { API_URL } from "../api";
 import { useEffect, useState } from "react";
 
 function InspectionHistory() {
@@ -21,7 +21,7 @@ function InspectionHistory() {
 
     try {
       const response = await fetch(
-        "http://localhost:3001/api/inspection/history"
+        `${API_URL}/api/inspection/history`
       );
 
       if (!response.ok) {
