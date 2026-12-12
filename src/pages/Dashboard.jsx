@@ -1,3 +1,4 @@
+
 import { API_URL } from "../api";
 import { useEffect, useState } from "react";
 
@@ -64,26 +65,34 @@ function Dashboard() {
           <div className="stats-grid">
 
             <div className="stat-card">
-              <h3>Awaiting Inspection</h3>
-              <h2>{data.awaiting_inspection}</h2>
+              <h2>Awaiting Inspection</h2>
+              <p className="stat-number">
+                {data.awaiting_inspection}
+              </p>
               <p>Units awaiting final inspection</p>
             </div>
 
             <div className="stat-card">
-              <h3>Passed Inspection</h3>
-              <h2>{data.passed_inspection}</h2>
+              <h2>Passed Inspection</h2>
+              <p className="stat-number">
+                {data.passed_inspection}
+              </p>
               <p>Units with passing results</p>
             </div>
 
             <div className="stat-card">
-              <h3>Failed Inspection</h3>
-              <h2>{data.failed_inspection}</h2>
+              <h2>Failed Inspection</h2>
+              <p className="stat-number">
+                {data.failed_inspection}
+              </p>
               <p>Units with failing results</p>
             </div>
 
             <div className="stat-card">
-              <h3>Authorized for Rework</h3>
-              <h2>{data.authorized_for_rework}</h2>
+              <h2>Authorized for Rework</h2>
+              <p className="stat-number">
+                {data.authorized_for_rework}
+              </p>
               <p>Failed units approved for rework</p>
             </div>
 
