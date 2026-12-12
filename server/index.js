@@ -9,6 +9,22 @@ const PORT = process.env.PORT || 3001;
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 
+/* Prevent public database modifications.
+   Local development remains unchanged. */
+app.use((req, res, next) => {
+  if (
+    process.env.NODE_ENV === "production" &&
+    !["GET", "HEAD", "OPTIONS"].includes(req.method)
+  ) {
+    return res.status(403).json({
+      message: "Database changes are disabled in demo mode."
+    });
+  }
+
+  next();
+});
+
+
 // API home
 app.get("/", (req, res) => {
   res.json({
@@ -976,7 +992,7 @@ app.get("/api/inspection/history", async (req, res) => {
 });
 
 // Start server
-app.listen(PORT, "127.0.0.1", () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(
     `PPM API running at http://localhost:${PORT}`
   );
