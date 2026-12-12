@@ -1,4 +1,4 @@
-
+import { API_URL } from "../api";
 import { useEffect, useState } from "react";
 
 function ProductionOrders() {
@@ -14,7 +14,7 @@ function ProductionOrders() {
 
     try {
       const response = await fetch(
-        "http://localhost:3001/api/orders"
+        `${API_URL}/api/orders`
       );
 
       if (!response.ok) {
